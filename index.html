@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MARDIA ARTS</title>
+  <meta name="description" content="Precision laser-cut & personalized metal gifts. Custom nameplates, keychains, awards, corporate gifts." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#222;
+      --accent:#c89b3c;         /* copper/gold accent */
+      --muted:#777;
+      --card:#fafafa;
+      --maxw:1200px;
+      --shadow: 0 6px 20px rgba(18,18,18,0.08);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--text);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Container */
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:0 20px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:58px;height:58px;border-radius:10px;background:linear-gradient(135deg,#2e2e2e,#444);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;
+      box-shadow:var(--shadow)
+    }
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:12px;flex-wrap:wrap}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:#f3f3f3;color:var(--text)}
+
+    .header-cta{display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-outline{background:transparent;border:1px solid #e6e6e6}
+    .btn-primary{background:var(--accent);color:white;box-shadow:var(--shadow)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:28px 0}
+    .hero-left h2{font-size:28px;margin:0 0 12px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-right{background:linear-gradient(0deg,#fff,#fff);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+    .hero-product{display:flex;gap:12px;align-items:center}
+    .hero-product img{width:120px;height:120px;object-fit:cover;border-radius:10px;border:1px solid #eee}
+
+    /* Product grid */
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+    .card h4{margin:4px 0 0;font-size:15px}
+    .meta-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+    .price{font-weight:700;color:var(--accent)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Collections */
+    .collections{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+    .coll{height:120px;border-radius:12px;display:flex;align-items:flex-end;padding:12px;background-size:cover;color:#fff;font-weight:700;box-shadow:var(--shadow)}
+
+    /* Testimonials */
+    .testimonials{display:flex;gap:12px;overflow:auto;padding-bottom:6px}
+    .testimonial{min-width:280px;background:#fff;border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+
+    /* Footer */
+    footer{margin-top:28px;padding:24px;background:#f9f9f9;border-radius:12px}
+    .footer-grid{display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:start}
+
+    /* Floating WhatsApp */
+    .whatsapp{
+      position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;
+      box-shadow:0 8px 24px rgba(37,211,102,0.24);z-index:999
+    }
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(12,12,12,0.45);z-index:9999}
+    .modal .panel{width:760px;max-width:94%;background:#fff;padding:18px;border-radius:12px;display:grid;grid-template-columns:360px 1fr;gap:14px}
+    .modal img{width:100%;height:320px;object-fit:cover;border-radius:10px}
+    .close-x{position:absolute;right:18px;top:18px;background:#fff;border-radius:8px;padding:6px;cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:1024px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .hero{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+      header{gap:10px}
+    }
+    @media (max-width:420px){
+      .grid{grid-template-columns:1fr}
+      .collections{grid-template-columns:1fr}
+      .hero-right{display:none}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+
+  <a class="whatsapp" id="waFloat" href="#" aria-label="Chat on WhatsApp">💬</a>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">G</div>
+        <div>
+          <h1>YourBrand</h1>
+          <div class="small muted">Precision Laser Cutting & Personalized Metal Gifts</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main">
+        <a href="#collections">Collections</a>
+        <a href="#products">Products</a>
+        <a href="#corporate">Corporate</a>
+        <a href="#contact">Contact</a>
+        <a href="#blog">Blog</a>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn btn-outline" onclick="openContact()">Request Quote</button>
+        <button class="btn btn-primary" onclick="openContact()">Call / WhatsApp</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-left">
+          <h2 id="heroTitle">Custom Metal Gifts — Precision Laser & Personalized Finishes</h2>
+          <p>Custom nameplates, keychains, awards and corporate gifting solutions — made to order with premium metal finishes and fast delivery.</p>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" onclick="scrollToSection('products')">Shop Products</button>
+            <button class="btn btn-outline" onclick="openContact()">Get a Quote</button>
+          </div>
+
+          <div style="margin-top:18px; display:flex;gap:12px;align-items:center;">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div style="width:48px;height:48px;border-radius:8px;background:#f3f3f3;display:flex;align-items:center;justify-content:center">✓</div>
+              <div>
+                <div style="font-weight:700">Made in India</div>
+                <div class="small muted">Premium metal finishes</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-left:12px;">
+              <div style="width:48px;height:48px;border-radius:8px;background:#f3f3f3;display:flex;align-items:center;justify-content:center">⚡</div>
+              <div>
+                <div style="font-weight:700">Fast Turnaround</div>
+                <div class="small muted">Bulk & corporate friendly</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-right" aria-hidden="true">
+          <div style="font-weight:700;margin-bottom:8px">Featured Product</div>
+          <div class="hero-product">
+            <img src="https://via.placeholder.com/300x300?text=Sample+Product" alt="featured product">
+            <div>
+              <div style="font-weight:700">Custom Metal Nameplate</div>
+              <div class="small muted">Stainless steel | Laser engraved</div>
+              <div style="margin-top:8px;font-weight:700;color:var(--accent)">From ₹349</div>
+              <div style="margin-top:12px">
+                <button class="btn btn-primary" onclick="openProductModal(1)">Request Custom</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="products" aria-labelledby="productsTitle">
+        <div class="section-title">
+          <h3 id="productsTitle">Popular Products</h3>
+          <a href="#all" class="small muted">View all</a>
+        </div>
+
+        <div class="grid" id="productGrid">
+          <!-- Product cards generated by JS -->
+        </div>
+      </section>
+
+      <!-- Collections -->
+      <section id="collections">
+        <div class="section-title">
+          <h3>Collections</h3>
+          <div class="small muted">Gift categories & use-cases</div>
+        </div>
+
+        <div class="collections" id="collectionsGrid">
+          <!-- collection tiles generated by JS -->
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section style="margin-top:18px">
+        <div class="section-title">
+          <h3>Testimonials</h3>
+          <div class="small muted">What customers are saying</div>
+        </div>
+
+        <div class="testimonials" id="testimonials">
+          <!-- testimonials by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="contact">
+      <div class="footer-grid">
+        <div>
+          <h3>MARDIA ARTS</h3>
+          <p class="small muted">Custom metal nameplates, personalized keychains, awards & corporate gifts — handcrafted with precision.</p>
+
+          <div style="margin-top:12px">
+            <strong>Phone / WhatsApp:</strong> <a id="phoneLink" href="#">+91 12345 67890</a><br>
+            <strong>Email:</strong> <a href="mailto:support@yourbrand.com">support@yourbrand.com</a>
+          </div>
+        </div>
+
+        <div>
+          <strong>Quick Links</strong>
+          <ul style="padding-left:18px;margin-top:8px">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:14px" class="small muted">© <span id="year"></span> YourBrand — All rights reserved.</div>
+    </footer>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-hidden="true">
+    <div class="panel" role="document">
+      <div>
+        <img id="modalImg" src="https://via.placeholder.com/600x600?text=Product" alt="">
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h3 id="modalTitle">Product Title</h3>
+          <div class="close-x" onclick="closeModal()">✕</div>
+        </div>
+        <div id="modalDesc" class="small muted" style="margin-top:8px">Short description...</div>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700;color:var(--accent)" id="modalPrice">₹399</div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="openContact()">Request Quote</button>
+          <button class="btn btn-outline" onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div style="margin-top:18px" class="small muted">
+          <strong>Customization:</strong> Choose text, font, finish. Upload your art when requesting a quote.
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Basic product dataset (replace with your real product data)
+  const PRODUCTS = [
+    {id:1,title:"Custom Metal Nameplate",desc:"Laser cut stainless steel nameplate; personalized text & finish.",price:349,img:"https://via.placeholder.com/600x400?text=Nameplate"},
+    {id:2,title:"Personalized Keychain",desc:"Durable metal keychain with engraving.",price:199,img:"https://via.placeholder.com/600x400?text=Keychain"},
+    {id:3,title:"Corporate Plaque Award",desc:"Acrylic+metal award for corporate recognition.",price:1499,img:"https://via.placeholder.com/600x400?text=Plaque"},
+    {id:4,title:"Custom Wall Art - Metal",desc:"Laser-cut wall art; modern & durable.",price:2499,img:"https://via.placeholder.com/600x400?text=Wall+Art"},
+    {id:5,title:"Engraved Bookmark",desc:"Metal bookmark with custom text; premium finish.",price:149,img:"https://via.placeholder.com/600x400?text=Bookmark"},
+    {id:6,title:"Personalized Bottle Opener",desc:"Stainless steel opener with engraving.",price:399,img:"https://via.placeholder.com/600x400?text=Opener"},
+    {id:7,title:"Desk Nameplate with Stand",desc:"Desk nameplate with wooden stand and metal plate.",price:699,img:"https://via.placeholder.com/600x400?text=Desk+Nameplate"},
+    {id:8,title:"Custom Key Hanger",desc:"Decorative metal key hanger for homes/offices.",price:899,img:"https://via.placeholder.com/600x400?text=Key+Hanger"}
+  ];
+
+  const COLLECTIONS = [
+    {title:"Mementos",img:"https://via.placeholder.com/800x500?text=Mementos"},
+    {title:"Corporate Gifts",img:"https://via.placeholder.com/800x500?text=Corporate"},
+    {title:"Home Decor",img:"https://via.placeholder.com/800x500?text=Home+Decor"}
+  ];
+
+  const TESTS = [
+    {name:"Anjali K.",text:"Excellent finish and fast delivery. Highly recommend."},
+    {name:"Ritika S.",text:"Helped create corporate gifts for our team — beautiful work."},
+    {name:"Amit P.",text:"Great communication and quality engraving."}
+  ];
+
+  // render functions
+  function el(tag,cls=''){const e=document.createElement(tag);if(cls)e.className=cls;return e}
+
+  function renderProducts(){
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML='';
+    PRODUCTS.forEach(p=>{
+      const card = el('div','card');
+      const img = el('img'); img.src = p.img; img.alt = p.title;
+      const title = el('h4'); title.textContent = p.title;
+      const desc = el('div','small muted'); desc.textContent = p.desc;
+      const meta = el('div','meta-row');
+      const price = el('div','price'); price.textContent = "₹"+p.price;
+      const btn = el('button'); btn.className='btn btn-outline'; btn.textContent='View'; btn.onclick=()=>openProductModal(p.id);
+      meta.appendChild(price); meta.appendChild(btn);
+      card.appendChild(img); card.appendChild(title); card.appendChild(desc); card.appendChild(meta);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderCollections(){
+    const cgrid = document.getElementById('collectionsGrid');
+    cgrid.innerHTML='';
+    COLLECTIONS.forEach(c=>{
+      const d = el('div','coll');
+      d.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.35)), url('${c.img}')`;
+      d.textContent = c.title;
+      cgrid.appendChild(d);
+    });
+  }
+
+  function renderTestimonials(){
+    const t = document.getElementById('testimonials'); t.innerHTML='';
+    TESTS.forEach(s=>{
+      const box = el('div','testimonial');
+      const name = el('div'); name.style.fontWeight='700'; name.textContent = s.name;
+      const txt = el('div','small muted'); txt.textContent = s.text;
+      box.appendChild(name); box.appendChild(txt);
+      t.appendChild(box);
+    });
+  }
+
+  // Modal controls
+  function openProductModal(id){
+    const p = PRODUCTS.find(x=>x.id===id);
+    if(!p) return;
+    document.getElementById('modalImg').src = p.img;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalPrice').textContent = '₹'+p.price;
+    const modal = document.getElementById('productModal');
+    modal.style.display='flex';
+    modal.setAttribute('aria-hidden','false');
+  }
+  function closeModal(){ const m=document.getElementById('productModal'); m.style.display='none'; m.setAttribute('aria-hidden','true'); }
+
+  // Contact / Quote actions
+  function openContact(){
+    // open WhatsApp by default or show contact modal
+    const waNumber = '918949003120'; // replace with your number in international format (without +)
+    window.open('https://wa.me/'+waNumber+'?text='+encodeURIComponent('Hello, I would like a quote for a custom product.'),'_blank');
+  }
+
+  // small utilities
+  function addToCart(){ alert('Cart demo: replace with a real cart or WooCommerce integration.'); }
+
+  function scrollToSection(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+
+  // Floating WA setup (update number)
+  (function setup(){
+    renderProducts(); renderCollections(); renderTestimonials();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // set floating wa link (replace with your number)
+    const userWa = '918949003120'; // change to your number e.g. '918949003120'
+    const waFloat = document.getElementById('waFloat');
+    waFloat.href = 'https://wa.me/' + userWa;
+    const phoneLink = document.getElementById('phoneLink');
+    phoneLink.href = 'tel:+91-12345-67890';
+  })();
+
+  // close modal when cli
